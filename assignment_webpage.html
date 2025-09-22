@@ -153,11 +153,16 @@
         var p = parseFloat(document.getElementById("principle").value);
         var r = parseFloat(document.getElementById("rate").value);
         var t = parseFloat(document.getElementById("time").value);
-
         var total = p * (1 + r * t);
+        var interest = total - p;
 
-        document.getElementById("result").innerHTML =
-          "Total: $" + total.toFixed(2);
+        var sentence = `With a beginning principal of $${p} and with a growth rate of ${r.toFixed(
+          2
+        )}% for ${t} years, your total interest will be $${interest.toFixed(
+          2
+        )} with a grand total of $${total.toFixed(2)}.`;
+
+        document.getElementById("result").innerHTML = sentence;
       }
     </script>
   </body>
